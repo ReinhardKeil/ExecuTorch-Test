@@ -17,8 +17,6 @@ mps4_board.subsystem.iotss3_systemcontrol.INITSVTOR_RST=0x12000000  # (int, init
                                                       # (HardFault escalation during exception entry). Pin both to the real
                                                       # vector table so resets survive.
 mps4_board.subsystem.cpu0.semihosting-enable=1        # (bool  , init-time) default = '0'      : Enable semihosting SVC traps
-                                                      # NOTE: stdio is retargeted to semihosting (board/Corstone-320/
-                                                      # retarget_stdio.c); the FVP serves it directly on its stdout.
 mps4_board.telnetterminal0.quiet=1                    # (bool  , init-time) default = '0'      : Avoid output on stdout/stderr
 mps4_board.telnetterminal0.start_telnet=0             # (bool  , init-time) default = '1'      : Start telnet if nothing connected
 mps4_board.telnetterminal1.quiet=1                    # (bool  , init-time) default = '0'      : Avoid output on stdout/stderr
@@ -27,12 +25,9 @@ mps4_board.telnetterminal2.quiet=1                    # (bool  , init-time) defa
 mps4_board.telnetterminal2.start_telnet=0             # (bool  , init-time) default = '1'      : Start telnet if nothing connected
 mps4_board.telnetterminal5.quiet=1                    # (bool  , init-time) default = '0'      : Avoid output on stdout/stderr
 mps4_board.telnetterminal5.start_telnet=0             # (bool  , init-time) default = '1'      : Start telnet if nothing connected
-mps4_board.uart0.out_file=-                           # (string, init-time) default = ''       : Output file to hold data written by the UART (use '-' to send all output to stdout)
+mps4_board.uart0.out_file=face-results.txt                           # (string, init-time) default = ''       : Output file to hold data written by the UART (use '-' to send all output to stdout)
 mps4_board.uart0.unbuffered_output=1                  # (bool  , init-time) default = '0'      : Unbuffered output
-                                                      # NOTE: without this the FVP block-buffers uart0 stdout when it is a
-                                                      # pipe and output only appears when the FVP exits. This template's
-                                                      # stdio goes through semihosting, so uart0 only matters for code
-                                                      # that writes to it directly.
+# UART0 captures recognition results for model/face/plot_results.py.
 mps4_board.uart0.shutdown_on_eot=1                    # (bool  , init-time) default = '0'      : Shutdown simulation when a EOT (ASCII 4) char is transmitted (useful for regression tests when semihosting is not available)
 mps4_board.visualisation.disable-visualisation=1      # (bool  , init-time) default = '0'      : Enable/disable visualisation
 vis_hdlcd.disable_visualisation=1                     # (bool  , init-time) default = '0'      : Enable/disable visualisation

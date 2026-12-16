@@ -33,11 +33,11 @@
 //   <y> Base address
 //   <i> Defines base address of memory region.
 //   <i> Pack default: 0x01000000 (FPGA SRAM, non-secure alias)
-#define __ROM1_BASE   FPGA_SRAM_S_BASE
+#define __ROM1_BASE   DDR4_1_S_BASE
 //   <y> Region size [bytes]
 //   <i> Defines size of memory region.
 //   <i> Pack default: 0x00200000
-#define __ROM1_SIZE   FPGA_SRAM_S_SIZE
+#define __ROM1_SIZE   0x00400000  // Read-only model window
 // </h>
 
 // <h> __ROM2
@@ -70,12 +70,12 @@
 //   <y> Base address
 //   <i> Defines base address of memory region.
 //   <i> Pack default: 0x10000000 (ITCM). 256 MB DDR4 here holds .data/.bss, the two
-//   <i> 4 MB inference pools, the Ethos-U cache buffer, heap and stack
-#define __RAM0_BASE   DDR4_1_S_BASE
+//   <i> inference pools, the Ethos-U cache buffer, heap and stack
+#define __RAM0_BASE   (DDR4_1_S_BASE + __ROM1_SIZE)
 //   <y> Region size [bytes]
 //   <i> Defines size of memory region.
 //   <i> Pack default: 0x00008000
-#define __RAM0_SIZE   DDR4_1_S_SIZE
+#define __RAM0_SIZE   (DDR4_1_S_SIZE - __ROM1_SIZE)
 // </h>
 
 // <h> __RAM1
@@ -118,7 +118,7 @@
 //   <i> keeps its method table and planned buffers on the heap.
 //   <o0> Stack Size (in Bytes) <0x0-0xFFFFFFFF:8>
 //   <o1> Heap Size (in Bytes) <0x0-0xFFFFFFFF:8>
-#define __STACK_SIZE  0x00001000
+#define __STACK_SIZE  0x00008000
 #define __HEAP_SIZE   0x00018000
 // </h>
 

@@ -3,7 +3,7 @@
 # model inputs or the csolution's mlops: node.
 layer:
   type: AI
-  description: TinyCNN int8 image classifier for Ethos-U85
+  description: YOLO26n face detection and MobileFaceNet recognition for Ethos-U85
 
   packs:
     - pack: PyTorch::ExecuTorch@1.6.0
@@ -23,7 +23,7 @@ layer:
     - component: Machine Learning:ExecuTorch Operators:Quantized quantize
 
   groups:
-    - group: TinyCNN
+    - group: Faces
       files:
-        - file: ./TinyCNN_pte.c
-        - file: ./TinyCNN_pte.h
+        - file: ./Faces_pte.c
+        - file: ./Faces_pte.h

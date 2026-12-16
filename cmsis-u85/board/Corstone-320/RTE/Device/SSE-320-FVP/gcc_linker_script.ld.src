@@ -89,6 +89,8 @@ ENTRY(Reset_Handler)
 
 SECTIONS
 {
+  /* The FVP has only 2 MiB at the reset vector. Load the PTE in DDR. */
+  .model : ALIGN(32) { *(.rodata.Faces_pte*) *Faces_pte*(.rodata*) } > ROM1
   .text :
   {
     KEEP(*(.vectors))
@@ -135,7 +137,7 @@ SECTIONS
   } > ROM0
   __exidx_end = .;
 
-  .copy.table :
+  .copy.table (READONLY) :
   {
     . = ALIGN(4);
     __copy_table_start__ = .;
@@ -153,7 +155,7 @@ SECTIONS
     __copy_table_end__ = .;
   } > ROM0
 
-  .zero.table :
+  .zero.table (READONLY) :
   {
     . = ALIGN(4);
     __zero_table_start__ = .;

@@ -1,5 +1,5 @@
 solution:
-  description: CMSIS ExecuTorch template for Cortex-M with Ethos-U85.
+  description: Face recognition for Cortex-M with Ethos-U85.
 # Usage:
 #   cbuild setup cmsis-u85/cmsis-u85.csolution.yml --active SSE-320-U85 --packs      # create *.cbuild-mlops.yml
 #   python model_conversion/create_ai_layer.py cmsis-u85/cmsis-u85.cbuild-mlops.yml  # create ExecuTorch programs
@@ -26,6 +26,7 @@ solution:
       device: SSE-320-FVP
       variables:
         - Board-Layer: $SolutionDir()$/board/Corstone-320/Board-U85.clayer.yml
+        - App-Source: app_main.cpp
         - AI-Layer: $SolutionDir()$/ai_layer/ai_layer.clayer.yml
       target-set:
         - set:
@@ -39,17 +40,33 @@ solution:
             config-file: board/Corstone-320/fvp_config.txt
             args: "--simlimit 60"
 
+    - type: AppKit-E8
+      board: Alif Semiconductor::AppKit-E8-AIML
+      device: Alif Semiconductor::AE822FA0E5597BS0:M55_HP
+      variables:
+        - App-Source: app_main.cpp
+        - Board-Layer: $SolutionDir()$/board/AppKit-E8/Board_HP-U85.clayer.yml
+        - AI-Layer: $SolutionDir()$/ai_layer/ai_layer.clayer.yml
+      target-set:
+        - set:
+          images:
+            - project-context: cmsis-u85.Debug
+          debugger:
+            name: J-Link Server
+            protocol: swd
+            clock: 10000000
+
   build-types:
     - type: Debug
       debug: on
-      optimize: debug
+      optimize: size
 
   projects:
     - project: ./cmsis-u85.cproject.yml
 
   # Target and model settings consumed by create_ai_layer.py.
   mlops:
-    description: TinyCNN int8 image classifier for Ethos-U85
+    description: YOLO26n face detection and MobileFaceNet recognition for Ethos-U85
     npu:
       type: Ethos-U85                # explicit: the SSE-320 device pack declares no NPU
     vela:
@@ -58,10 +75,5 @@ solution:
     model:
       clayer: $AI-Layer$
       input:
-        - name: TinyCNN
-          file: ../model/TinyCNN/TinyCNN.py
-          # Model parameters: the NHWC input shape and number of samples used
-          # for quantizer calibration.
-          parameters:
-            input-shape: 1x16x16x3
-            calibration-samples: 2
+        - name: Faces
+          file: ../model/face/Faces.pt2

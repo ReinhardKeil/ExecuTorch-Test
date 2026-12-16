@@ -76,7 +76,7 @@ dependencies.
 | Template | Target |
 | --- | --- |
 | [`cmsis-u55/`](cmsis-u55/README.md) | Cortex-M with Ethos-U55/U65 |
-| [`cmsis-u85/`](cmsis-u85/README.md) | Cortex-M with Ethos-U85 |
+| [`cmsis-u85/`](cmsis-u85/README.md) | YOLO26n and MobileFaceNet face recognition on Corstone-320 |
 | [`cmsis-m/`](cmsis-m/README.md) | Cortex-M CPU only |
 | [`zephyr-u55/`](zephyr-u55/README.md) | Cortex-M with Ethos-U55/U65 |
 | [`zephyr-u85/`](zephyr-u85/README.md) | Cortex-M with Ethos-U85 |

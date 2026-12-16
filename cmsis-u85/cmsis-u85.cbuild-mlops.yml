@@ -1,20 +1,25 @@
 cbuild-mlops:
-  generated-by: csolution version 2.16.0
-  description: TinyCNN int8 image classifier for Ethos-U85
+  generated-by: csolution version 2.16.1+p1-g25e5e3af
+  description: YOLO26n face detection and MobileFaceNet recognition for Ethos-U85
   processor:
-    type: Cortex-M85
+    type: Cortex-M55
   npu:
     type: Ethos-U85
+    macs: 256
   vela:
-    options: --system-config Ethos_U85_SYS_DRAM_Mid --memory-mode Shared_Sram
+    ini: .cmsis/ensemble_vela.ini
+    options: --accelerator-config ethos-u85-256 --system-config Ethos_U85_SYS_DRAM_Mid --memory-mode Shared_Sram
   model:
     clayer: ai_layer/ai_layer.clayer.yml
     input:
-      - name: TinyCNN
-        file: ../model/TinyCNN/TinyCNN.py
-        parameters:
-          input-shape: 1x16x16x3
-          calibration-samples: 2
+      - name: Faces
+        file: ../model/face/Faces.pt2
+  hardware:
+    active: AppKit-E8
+    cbuild-run: out/cmsis-u85+AppKit-E8.cbuild-run.yml
+    output:
+      - file: out/cmsis-u85/AppKit-E8/Debug/cmsis-u85.elf
+        type: elf
   simulator:
     active: SSE-320-U85
     cbuild-run: out/cmsis-u85+SSE-320-U85.cbuild-run.yml

@@ -75,6 +75,7 @@ ENTRY(Reset_Handler)
 PHDRS
 {
     text PT_LOAD;
+    model PT_LOAD FLAGS(4);
     ram PT_LOAD;
     ram_init PT_LOAD;
     tls PT_TLS;
@@ -98,6 +99,7 @@ SECTIONS
         KEEP (*(SORT_BY_NAME(.init) SORT_BY_NAME(.init.*)))
     } >ROM0 AT>ROM0 :text
 
+    .model : ALIGN(32) { *(.rodata.Faces_pte*) *Faces_pte*(.rodata*) } >ROM1 AT>ROM1 :model
     .text : {
 
         /* code */

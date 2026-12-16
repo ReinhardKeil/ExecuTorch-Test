@@ -1,0 +1,18 @@
+Ethos-U version info:
+	Arch:       v2.0.0
+	MACs/cc:    256
+	Cmd stream: v1
+ExecuTorch Ethos-U85-256 application: 3574752 byte program
+frame 0 track 1 box 33 19 101 114 score 0.866 George W Bush cosine 0.854
+points 47.8 54.8 78.0 54.8 60.1 72.4 49.2 88.5 74.8 88.9
+frame 0 track 2 box 156 21 221 109 score 0.866 Colin Powell cosine 0.689
+points 179.3 56.9 208.1 54.4 198.6 71.6 185.3 90.6 207.4 88.9
+frame 0 track 3 box 100 146 167 242 score 0.866 Tony Blair cosine 0.656
+points 107.6 186.7 133.9 183.9 112.8 202.1 112.5 221.4 133.5 218.6
+frame 1 track 1 box 36 17 105 114 score 0.866 George W Bush cosine 0.859
+points 51.6 54.4 82.5 54.4 64.3 72.0 52.7 88.5 79.4 88.5
+frame 1 track 2 box 160 21 224 109 score 0.866 Colin Powell cosine 0.705
+points 184.2 56.2 213.0 54.8 204.2 70.9 189.8 90.6 212.3 89.2
+frame 1 track 3 box 103 145 171 241 score 0.866 Tony Blair cosine 0.659
+points 111.1 186.0 138.1 182.8 117.4 200.7 116.7 221.1 137.8 217.9
+Test_result: PASS

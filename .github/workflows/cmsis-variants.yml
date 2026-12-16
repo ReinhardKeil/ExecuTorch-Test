@@ -124,10 +124,14 @@ jobs:
         run: |
           set -o pipefail
           cd "${{ matrix.example }}"
+          options=()
+          if [[ "${{ matrix.example }}" == cmsis-u85 ]]; then
+            options=(-C mps4_board.uart0.out_file=-)
+          fi
           "${{ matrix.fvp }}" \
             -f "${{ matrix.config }}" \
             -a ${{ matrix.image }} \
-            --simlimit 120 2>&1 | tee "../${{ matrix.variant }}-fvp.log"
+            "${options[@]}" --simlimit 120 2>&1 | tee "../${{ matrix.variant }}-fvp.log"
 
       - name: Check application result
         run: |

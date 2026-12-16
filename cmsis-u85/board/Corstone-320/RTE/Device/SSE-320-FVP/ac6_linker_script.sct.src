@@ -82,6 +82,7 @@ LR_ROM0 __ROM0_BASE __ROM0_SIZE  {
 #if __ROM1_SIZE > 0
 LR_ROM1 __ROM1_BASE __ROM1_SIZE  {
   ER_ROM1 +0 __ROM1_SIZE {
+   *Faces_pte* (+RO)
    .ANY (+RO +XO)
   }
 }

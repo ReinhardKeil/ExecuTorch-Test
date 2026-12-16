@@ -29,6 +29,7 @@ solution:
       device: SSE-320-FVP
       variables:
         - Board-Layer: $SolutionDir()$/board/Corstone-320/Board-U85.clayer.yml
+        - App-Source: tinycnn_main.cpp
         - AI-Layer: $SolutionDir()$/ai_layer/ai_layer.clayer.yml
       target-set:
         - set:

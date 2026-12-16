@@ -80,7 +80,7 @@ jobs:
           FVP_Corstone_SSE-320 \
             -f cmsis-u85/board/Corstone-320/fvp_config.txt \
             -a cmsis-u85/out/*/SSE-320-U85/*/*.hex \
-            --simlimit 120 2>&1 | tee fvp.log
+            -C mps4_board.uart0.out_file=- --simlimit 120 2>&1 | tee fvp.log
 
       - name: Check application result
         run: 'grep -Fq "Test_result: PASS" fvp.log'

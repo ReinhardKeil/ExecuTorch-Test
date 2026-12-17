@@ -1,15 +1,15 @@
 solution:
   description: Face recognition for Cortex-M with Ethos-U85.
-# Usage:
-#   cbuild setup cmsis-u85/cmsis-u85.csolution.yml --active SSE-320-U85 --packs      # create *.cbuild-mlops.yml
-#   python model_conversion/create_ai_layer.py cmsis-u85/cmsis-u85.cbuild-mlops.yml  # create ExecuTorch programs
-#   cbuild cmsis-u85/cmsis-u85.csolution.yml --active SSE-320-U85                    # build application
-#
-# See MLOps information: https://open-cmsis-pack.github.io/cmsis-toolbox/build-overview/#mlops-integration
+  # Usage:
+  #   cbuild setup cmsis-u85/cmsis-u85.csolution.yml --active SSE-320-U85 --packs      # create *.cbuild-mlops.yml
+  #   python model_conversion/create_ai_layer.py cmsis-u85/cmsis-u85.cbuild-mlops.yml  # create ExecuTorch programs
+  #   cbuild cmsis-u85/cmsis-u85.csolution.yml --active SSE-320-U85                    # build application
+  #
+  # See MLOps information: https://open-cmsis-pack.github.io/cmsis-toolbox/build-overview/#mlops-integration
 
   created-for: CMSIS-Toolbox@2.16.0
-  cdefault:
-  #compiler: GCC@14.3.1
+  cdefault: #compiler: GCC@14.3.1
+
   compiler: GCC
 
   output-dirs:
@@ -52,9 +52,12 @@ solution:
           images:
             - project-context: cmsis-u85.Debug
           debugger:
-            name: J-Link Server
+            name: ULINKplus@pyOCD
             protocol: swd
             clock: 10000000
+            trace:
+              - trace-buffer: ETR
+                mode: file
 
   build-types:
     - type: Debug
@@ -68,10 +71,10 @@ solution:
   mlops:
     description: YOLO26n face detection and MobileFaceNet recognition for Ethos-U85
     npu:
-      type: Ethos-U85                # explicit: the SSE-320 device pack declares no NPU
+      type: Ethos-U85 # explicit: the SSE-320 device pack declares no NPU
     vela:
       system: Ethos_U85_SYS_DRAM_Mid # system-config from the Vela config
-      memory: Shared_Sram            # memory-mode from the Vela config
+      memory: Shared_Sram # memory-mode from the Vela config
     model:
       clayer: $AI-Layer$
       input:

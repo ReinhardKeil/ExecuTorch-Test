@@ -75,7 +75,8 @@
 //   <o> Region size [bytes] <0x0-0x00400000:8>
 //   <i> Defines size of SRAM0 memory region.
 //   <i> Default: 0x00400000
-#define APP_SRAM0_SIZE         0x00400000
+// Reserve 0x023F0000-0x023FFFFF for the AppKit-E8 ETR trace buffer.
+#define APP_SRAM0_SIZE         0x003F0000
 //   <q>No zero initialize
 //   <i> Excludes SRAM0 region from zero initialization.
 #define APP_SRAM0_NOINIT       1

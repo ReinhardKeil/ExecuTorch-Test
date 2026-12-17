@@ -1,0 +1,22 @@
+ctrace:
+  setup:
+    - pname: M55_HP
+      timestamps:
+        clock: 400000000
+        itm-prescaler: 1
+      exceptions:
+      pcsampling:
+        period: 0
+    - pname: M55_HE
+      core: Cortex-M55
+      disable:
+      timestamps:
+        itm-prescaler: 1
+      data:
+      events:
+      itm:
+        enable: 0x0
+      pcsampling:
+        period: 0
+      synchronization:
+        DWT: 16M

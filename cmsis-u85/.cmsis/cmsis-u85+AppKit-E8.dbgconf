@@ -1,5 +1,5 @@
 // Trace variables are defined in the device debugvars element.
 // Assign a new value here to override a default. Do not use __var.
-// Example:
-// ETR_0_BUFFER_ADDRESS = 0x20000000;
-// ETR_0_BUFFER_SIZE = 0x1000;
+// Last 64 KiB of SRAM0, reserved in app_mem_regions.h.
+ETR_0_BUFFER_ADDRESS = 0x023F0000;
+ETR_0_BUFFER_SIZE = 0x4000; // 32-bit words
